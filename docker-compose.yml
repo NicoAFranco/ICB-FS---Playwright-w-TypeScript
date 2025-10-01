@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  playwright-tests:
+    build: .
+    container_name: icb-playwright-tests
+    environment:
+      - BASE_URL=https://pia-testing.icbfs.cl
+      - CI=true
+    volumes:
+      - ./test-results:/app/test-results
+      - ./allure-results:/app/allure-results
+      - ./allure-reports:/app/allure-reports
+    command: npm test
+    
+  playwright-ui:
+    build: .
+    container_name: icb-playwright-ui
+    environment:
+      - BASE_URL=https://pia-testing.icbfs.cl
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./test-results:/app/test-results
+      - ./allure-results:/app/allure-results
+      - ./allure-reports:/app/allure-reports
+    command: npm run test:ui
+    
+  allure-report:
+    build: .
+    container_name: icb-allure-report
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./allure-results:/app/allure-results
+      - ./allure-reports:/app/allure-reports
+    command: |
+      sh -c "
+        npm run allure:generate &&
+        npx allure open allure-reports --port 8080 --host 0.0.0.0
+      "

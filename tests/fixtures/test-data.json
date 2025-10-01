@@ -1,0 +1,43 @@
+{
+  "users": {
+    "valid_user": {
+      "email": "yefri.ruiz@2brains.lat",
+      "password": "Ab-12345",
+      "name": "Yefri Ruiz"
+    },
+    "smoke_user": {
+      "email": "toto2brains@yopmail.com",
+      "password": "12345-Ab",
+      "name": "Toto Test"
+    },
+    "invalid_user": {
+      "email": "yefri.ruiz@2brains.lat",
+      "password": "Fail25+",
+      "name": "Invalid User"
+    }
+  },
+  "environments": {
+    "dev": {
+      "baseUrl": "https://piaqa.icbfs.cl",
+      "name": "Development"
+    },
+    "qa": {
+      "baseUrl": "https://piaqa.icbfs.cl",
+      "name": "QA"
+    },
+    "stage": {
+      "baseUrl": "https://pia-testing.icbfs.cl",
+      "name": "Staging"
+    }
+  },
+  "messages": {
+    "login_success": "Mi perfil",
+    "login_error": "El nombre de usuario y/o contraseña no es correcto, por favor, verifique y vuelva a intentarlo",
+    "modal_closed": "Modal closed successfully"
+  },
+  "timeouts": {
+    "default": 30000,
+    "short": 10000,
+    "long": 60000
+  }
+}

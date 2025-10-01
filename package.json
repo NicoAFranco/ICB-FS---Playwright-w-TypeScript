@@ -1,0 +1,38 @@
+{
+  "name": "icb-playwright-ts",
+  "version": "1.0.0",
+  "description": "ICB Food Services - Playwright automation tests with TypeScript",
+  "main": "index.js",
+  "scripts": {
+    "setup": "node setup.js",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "test:codegen": "playwright codegen",
+    "test:dev": "BASE_URL=https://piaqa.icbfs.cl playwright test",
+    "test:qa": "BASE_URL=https://piaqa.icbfs.cl playwright test",
+    "test:stage": "BASE_URL=https://pia-testing.icbfs.cl playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:login": "playwright test --grep @login",
+    "test:mobile": "playwright test --project=Mobile\\ Chrome",
+    "install:browsers": "playwright install",
+    "allure:generate": "allure generate allure-results --clean -o allure-reports",
+    "allure:open": "allure open allure-reports",
+    "allure:serve": "allure serve allure-results"
+  },
+  "keywords": ["playwright", "automation", "testing", "typescript", "icb"],
+  "author": "ICB Food Services QA Team",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.55.1",
+    "@types/node": "^24.6.0",
+    "dotenv": "^16.4.5",
+    "allure-playwright": "^3.0.0",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "moment": "^2.30.1"
+  }
+}
